@@ -1,0 +1,205 @@
+﻿; ============================================================
+; Hyperkey_config.txt  -  read ONCE at startup (reload the script after editing)
+; Keep it in the same folder as Hyperkey.ahk
+;
+; SYMBOLS      Meta = the diamond (hold Caps Lock) | Hyper = the 4-point star (Caps Lock + Shift)
+;              Empty round brackets = no modifier | (^) (!) (#) (+) = Ctrl, Alt, Win, Shift
+; LINES        symbol, key name, spaces, description
+;              A line starting with a semicolon is OFF. Remove it to switch the key on.
+;              (The help window, Meta + /, can also switch keys on and off and save them here.)
+;              Shifted characters mean the same key: the colon and semicolon, minus and underscore, etc.
+;              A switched-on Meta / Hyper line with no code just sends its chord (Ctrl+Alt+Win[+Shift]+key).
+;              A key written in several sections (Meta Up, for example) has ONE shared on/off switch.
+; KEY NAMES    letters, digits and the punctuation keys themselves, plus:
+;              Enter Esc Space Tab Backspace Delete Insert Home End PgUp PgDn Up Down Left Right
+;              F9..F12 ScrollLock PrintScreen LB RB MB Wheel M4 M5 Caps Shifts Ctrl
+;              MoveUp MoveDown MoveLeft MoveRight   (mouse move: window controls)
+;              FlickUp FlickDown FlickLeft FlickRight   (mouse flick: browser)
+; ============================================================
+
+[Settings]
+IgnoreExe             = TeamViewer.exe      ; everything is off while this app is active
+Sounds                = on                  ; on / off at startup (the Hyper+M key flips it live)
+InvertQuotes          = on                  ; on: Meta ' wraps "double" and Hyper ' wraps 'single. off: the other way round
+MaxHotkeysPerInterval = 400
+KeyDelay              = 15                  ; ms between sent keys
+KeyPress              = 15                  ; ms a sent key is held
+MouseDelay            = 10
+ModeBeepVol           = 0.3                 ; mode on/off beeps (1 = full)
+AwakeHours            = 0                   ; Awake auto-off after this many hours (0 = never)
+
+GestureDist           = 300                 ; mouse move: px of movement while holding Meta / Hyper
+SmallGestureMin       = 50                  ; mouse flick (browser): move this far ...
+SmallGestureMax       = 250                 ; ... up to this far, then RELEASE Caps
+TabScrollDelay        = 200                 ; ms between tab changes when spinning the wheel
+TabWheelApps          = chrome.exe,msedge.exe,firefox.exe,EXCEL.EXE,notepad.exe,explorer.exe
+
+CtrlDoubleTap         = 300                 ; double-tap Ctrl window (either Ctrl key)
+ChordGap              = 40                  ; pause inside modifier chords
+ClickGap              = 80                  ; pause between click and copy / paste steps
+PasteDelay            = 250                 ; wait after a paste before the clipboard is restored
+RibbonDelay           = 150                 ; between Excel ribbon keys
+MacroPlayGap          = 40                  ; between macro events
+MacroRepeatGap        = 80                  ; between repeats when holding PgDn
+
+DateFmt               = yyyy/MM/dd
+TimestampFmt          = yy/MM/dd ddd h:mmtt
+TimestampSuffix       = :                   ; leave blank for no colon
+
+QuickFolder           = %USERPROFILE%\Documents      ; the folder Meta+E opens
+TrackerFile           =                     ; a file or shortcut opened by Meta+F10 (blank = nothing)
+PowerToysExe          =                     ; used by the Hyper+Esc key. Leave blank to auto-detect
+MacroFile             = Lib\quickmacro.txt      ; macro file lives in the Lib folder (path relative to Hyperkey.ahk)
+
+
+[Keys]
+== SYSTEM
+◇End            Toggle all mappings on/off, clear stuck keys
+❖Esc            Restart Explorer + PowerToys, close sibling scripts, reload Hyperkey, clear keys
+(^)PgUp         Clear stuck keys (mouse and keyboard)
+❖M              Sounds on/off
+◇Esc            Close window
+◇A              Awake: keep computer and screen on (toggle)
+()Caps          Caps Lock held = ◇ Meta (+Shift = ❖ Hyper)
+
+== MISC
+◇E              Open Quick folder
+◇G              Google selected text
+◇N              New Notepad note (new tab)
+❖N              Edit selected file(s) in Notepad
+❖R              Notepad: save the file, then run it with its default program
+◇R              Read selection aloud (again to stop)
+◇ScrollLock     Read selection aloud
+❖ScrollLock     Read selection aloud
+◇S              Save to Desktop
+◇/              Help popup
+◇Space          Fluent Search
+❖Space          Fluent labels
+◇PrintScreen    OCR text (Text Extractor)
+◇`              Textblaze dashboard (Ctrl+\)
+◇Insert         Symbol picker
+◇8              Type ◇
+❖8              Type ❖
+()M5            F22 (radial menu placeholder)
+◇M5             F23 (radial menu placeholder)
+❖M5             F24 (radial menu placeholder)
+
+== MACRO
+◇PgUp           Record macro (again to stop)
+◇PgDn           Play macro once, hold to repeat
+❖PgDn           Macro mode: tap PgDn to play, hold to repeat, Esc ends
+
+== MACRO PAD
+◇F9             Circle: open/minimize Notepad
+◇F10            Triangle: open Training Tracker
+◇F11            Square: open Outlook, toggle Mail/Calendar
+◇F12            X: toggle desktop 1 / 2
+
+== BROWSER
+◇U              Copy page URL with the "?..." removed
+◇Up             New tab
+◇Down           Close tab
+◇Left           Previous tab
+◇Right          Next tab
+◇Wheel          Switch tabs
+◇FlickUp        Mouse flick up (release Caps): top of page
+◇FlickDown      Mouse flick down (release Caps): next off-screen heading
+◇FlickLeft      Mouse flick left (release Caps): back
+◇FlickRight     Mouse flick right (release Caps): forward
+
+== TEXT
+◇D              Date picker (press again to insert the selected date)
+◇F              Next [field] (Word / Outlook)
+◇J              Join (remove line breaks)
+◇K              Hyperlink the line to the clipboard URL
+◇T              Timestamp
+◇-              No caps
+◇=              Title Case
+❖=              ALL CAPS
+❖-              Spaces to underscores
+❖;              Add colon after line
+◇[              Wrap in [ ]
+◇'              Wrap in " " (❖' = ' '; swap with InvertQuotes in the settings)
+❖[              Wrap in { }
+❖'              Wrap in ' '
+❖9              Wrap in ( )
+❖,              Wrap in < >
+◇.              Unwrap
+◇0              Clear formatting
+◇\              Select line
+◇Backspace      Delete line
+❖Backspace      Delete to start of line
+❖Delete         Delete to end of line
+◇M4             Repeat (Ctrl+Y)
+◇U              Elsewhere: strip "?..." from the URL on the clipboard
+
+== TABLES
+◇Enter          Horizontal line
+❖Enter          New row below (Excel / Word table)
+❖\              New column right (Excel / Word table)
+◇]              Delete column (Excel / Word table)
+◇Delete         Delete table row
+
+== NAVIGATION
+◇Up             Top of document
+◇Down           Bottom of document
+◇Left           Start of line
+◇Right          End of line
+
+== COPY / PASTE
+◇C              Click, select line, copy
+❖C              Click, select paragraph, copy
+◇V              Click and paste
+❖V              Copy/paste mode (Esc or right-click ends)
+◇X              Clipboard to plain text
+
+== EXCEL
+◇Up             First sheet
+◇Down           Last sheet
+◇Left           Previous sheet
+◇Right          Next sheet
+◇Delete         Clear selected cells (contents and formats)
+❖Delete         Clear the entire row
+◇Backspace      Delete the row
+❖Backspace      Delete selected cells and shift left (a selected row/column is deleted)
+◇\              Select row
+
+== WINDOWS
+◇Tab            Task switcher
+◇M              Restore minimized windows
+◇O              Crop window (PowerToys)
+◇P              Always on top (PowerToys)
+❖Left           Previous window within program
+❖Right          Next window within program
+◇LB             Maximize/restore the window under the mouse
+◇RB             Contextual action: browser back, Teams reply with quote, Explorer extended menu, else undo
+◇MB             Switch application window
+❖MB             Close window under the mouse
+◇Wheel          Switch tabs (windows of the program where there are no tabs)
+❖Wheel          Switch desktops
+
+== GESTURES
+◇MoveUp         Mouse move up: maximize
+◇MoveDown       Mouse move down: minimize
+◇MoveLeft       Mouse move left: snap left
+◇MoveRight      Mouse move right: snap right
+❖MoveUp         Mouse move up: restore all windows
+❖MoveDown       Mouse move down: minimize all other windows
+❖MoveLeft       Mouse move left: move to the left monitor
+❖MoveRight      Mouse move right: move to the right monitor
+◇FlickUp        Mouse flick up (browser, release Caps): top of page
+◇FlickDown      Mouse flick down (browser, release Caps): next off-screen heading
+◇FlickLeft      Mouse flick left (browser, release Caps): back
+◇FlickRight     Mouse flick right (browser, release Caps): forward
+
+== MODIFICATIONS
+(+)Wheel        Horizontal scroll
+(+)Enter        Excel: line break in cell
+(^)H            Find & Replace with the selection pre-filled (Word, Notepad)
+(^)K            Hyperlink selection, only if the clipboard is a URL
+()Insert        Blocked
+()ScrollLock    Dictation (Win+H)
+()M4            Play/pause
+()Ctrl          Double-tap Ctrl: hold until the next click (Esc cancels)
+()Shifts        Left + Right Shift: toggle real Caps Lock
+()Wheel         Wheel over the taskbar: volume

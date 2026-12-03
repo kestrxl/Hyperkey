@@ -1,0 +1,149 @@
+============================================================
+HYPERKEY ADDENDA  -  INSTRUCTIONS
+Folder: Lib\Addendum        (this file also works as a briefing for an AI assistant)
+============================================================
+
+1. WHAT AN ADDENDUM IS
+----------------------
+Hyperkey.ahk gives every key combination its own code, or (for a "spare" key that has no code) just sends the chord
+Ctrl+Alt+Win[+Shift]+key so other tools (PowerToys, Textblaze...) can catch it.
+An ADDENDUM is a small file in this folder that gives ONE spare key its own AutoHotkey v2 code instead.
+One key = one file = one function. Files do not know about each other.
+
+2. WHAT THE COMBINATIONS MEAN
+-----------------------------
+  Meta   = the diamond symbol   = hold Caps Lock, press the key.              File prefix:  Meta_
+  Hyper  = the 4-point star     = hold Caps Lock AND Shift, press the key.    File prefix:  Hyper_
+  Plain keys, and Ctrl / Alt / Win / Shift combinations are NOT supported by addenda (only Meta and Hyper).
+In Hyperkey_config.txt, ◇ is Meta and ❖ is Hyper. A line such as  "◇Q   Description"  switches Meta+Q on.
+Inside AutoHotkey, Caps Lock is the Meta flag (global variable Meta) and Shift is read with ShiftOn().
+
+3. FILE NAMES
+-------------
+  <Meta|Hyper>_<KeyName>.ahk        e.g.  Meta_Q.ahk   Hyper_F9.ahk   Meta_Slash.ahk
+Inside the file there must be exactly one function called   Add_<Meta|Hyper>_<KeyName>()
+  Meta_Q.ahk       ->  Add_Meta_Q()
+  Hyper_F9.ahk     ->  Add_Hyper_F9()
+  Meta_Slash.ahk   ->  Add_Meta_Slash()
+Key names: letters and digits as they are (Q, 7), function keys (F9), named keys in Title case
+(Esc Enter Space Tab Backspace Delete Insert Home End Pgup Pgdn Up Down Left Right Printscreen Scrolllock),
+and these words for punctuation:
+  Minus -    Equals =    LBracket [    RBracket ]    Semicolon ;    Quote '
+  Comma ,    Period .    Slash /       Backslash \   Grave `
+Files whose names start with an underscore (_index.ahk, _example_...) are ignored.
+
+4. HOW THEY LOAD
+----------------
+  - Lib\addendum_script.ahk (included by Hyperkey.ahk) scans this folder at startup.
+  - _index.ahk is GENERATED: it holds one #Include line per addendum file. Never edit it by hand.
+  - If the folder changed since the last run, Hyperkey rewrites _index.ahk and reloads itself once, by itself.
+  - Every addendum key is switched on automatically. To switch one off, put a semicolon in front of its line in
+    Hyperkey_config.txt (the help window's Modify mode + Save does this for you).
+  - AN ADDENDUM OVERRIDES THE ORIGINAL: if the key already has code in Hyperkey.ahk, the original code is skipped for as
+    long as the addendum file exists. Hyperkey.ahk itself is never edited. Delete the addendum and the original is back.
+    Exceptions kept for safety: Meta+End (all on/off) and the Caps Lock key itself. Mouse keys (LB, RB, MB, Wheel, M4, M5)
+    and gestures cannot have addenda: keyboard keys only.
+  - In the help window, every key with an addendum is listed in the category "Custom" (once), with the description
+    from the file's DESCRIPTION line followed by [replaces: what it did before].
+
+5. MAKING ONE (easiest way)
+---------------------------
+  1. Open the help: Meta + /.   2. Press Modify (Ctrl+M).   3. Select a spare key in the "Spare keys" category.
+  4. Press "Add code" (Ctrl+E). The file is created from a template and opens in Notepad.
+  5. Write your code inside the function. Save.   6. In Notepad press Hyper + R (saves and reloads Hyperkey).
+Editing an existing addendum: select its key and press Ctrl+E again; it just opens the file.
+Description: near the top of every addendum is a line   ; DESCRIPTION: ...   Replace the bracketed placeholder with a
+short line. The help window shows it in the Custom category. (It is read at startup, so reload after changing it.)
+
+5b. DELETING
+------------
+  - Help window > Modify > select the key (or find it in Custom) > "Delete code" (Ctrl+Delete).
+    You choose: Yes = the key returns to its ORIGINAL function, No = the key is turned OFF, Cancel = keep it.
+    A spare key (one with no original function) simply goes back to unassigned.
+  - "Delete code" with no addendum selected, or Ctrl+Shift+Delete, deletes ALL addenda (same Yes / No choice for all).
+  - Nothing is destroyed: the files are moved to Lib\Addendum\_deleted with a time stamp. Move one back to restore it.
+  - Hyperkey saves the on/off changes to the config and reloads itself afterwards.
+  - By hand: move the file out of this folder and reload Hyperkey. The original function returns.
+
+6. RULES FOR WRITING ONE (important when several addenda are combined)
+----------------------------------------------------------------------
+  - AutoHotkey v2 syntax only. Not v1.
+  - All code goes inside the one function. Use LOCAL variables (just assign them).
+  - To remember something between presses use a  static  variable inside the function.
+  - If a global variable or an extra function is unavoidable, its name MUST start with  Add<Meta|Hyper><Key>_
+    (e.g. AddMetaQ_counter, AddMetaQ_Helper()). That keeps every addendum clash-free.
+  - Keep the DESCRIPTION line near the top, in the form   ; DESCRIPTION: short text   (one line, no quotes needed).
+  - Do not define hotkeys (no  q::  lines) and do not use #HotIf in an addendum: Hyperkey registers the key for you.
+  - Do not use #Include, #SingleInstance, ExitApp, Reload, SetTimer with a global label, or Persistent in an addendum.
+  - Use SendLifted() instead of Send() so a held Shift does not change the keys; ChordSend() for modifier chords.
+  - Do not connect to the internet unless the owner has explicitly asked for it.
+  - Comment every addendum: the first lines say what the key does, which apps it targets, and what it needs.
+
+7. RESERVED NAMES (already used by Hyperkey.ahk and its Lib files; never reuse them for your own variables or functions)
+-------------------------------------------------------------------------------------------------------------------
+Global variables:
+  A_MaxHotkeysPerInterval, Awake, AwakeBar, AwakeHours, BracketChars, CapsReal, CfgD, CfgK, CfgList, CfgS, ChordGap,
+  ClickGap, CtrlDoubleTap, CtrlDownTick, CtrlLastTap, CtrlSide, CtrlSticky, DateFmt, Disabled, FormatMode, GestureDist,
+  IgnoreExe, InvertQuotes, LastTabTick, MacroEvents, MacroFile, MacroHeld, MacroMode, MacroPlayGap, MacroRepeatGap,
+  Meta, ModeBeepVol, PasteDelay, PasteMode, PasteStep, Playing, PowerToysExe, QuickFolder, RecHook, Recording,
+  RepeatMode, RepeatPending, RibbonDelay, SmallGestureMax, SmallGestureMin, SoundsOn, TabScrollDelay, TabWheelApps,
+  TimestampFmt, TimestampSuffix, TrackerFile, Voice, WrapChars, X1Mode
+  plus the objects  HP (help window), DP (date picker), SP (symbol picker), SPAll, SPById, SPPins, SPRecent, SPCats,
+  AddDir, AddMap, AddFiles  and every variable that starts with HP, DP, SP or Add (except your own Add<Meta|Hyper><Key>_ names).
+Functions you may CALL (do not redefine):
+  Active, AnyMode, ArrowKey, CfgNorm, CfgNum, CfgStr, ChordSend, CleanUrl, CopyText, DoClickPaste, DoCopyLine, DoCopyPara,
+  EscAll, FindReplace, Free, GetSelection, GetWordSel, GoDesktop, HeadingJump, HelpPopup, HkTip, HopperKey, Hyperlink,
+  InBrowser, InChrome, InExcel, InNotepad, InOutlook, InPpt, InTeams, InWord, InZoom, InsertLine, IsExplorerWin,
+  IsShellWin, IsSpeaking, KeyOn, MacroKey, MetaOn, MinimizeOthers, ModeOff, ModeOn, NewNotepadTab, NewRowBelow, NoShift,
+  NotTV, PasteText, PlainClick, PlayWin, PleasantBeep, ReadAloud, ReleaseAllKeys, ReleaseKeys, RemoveWrappers,
+  ReplaceSel, RestoreAllMinimized, SaveToDesktop, ScriptPath, SelText, SendLifted, ShiftOn, ShowDatePicker, SmartTitle,
+  SnapWin, StopSpeech, TabWheel, ToggleAwake, ToggleCaps, ToggleDesktop, ToggleSounds, Tones, TypeText, UndoBegin,
+  UndoEnd, UriEncode, WordCase, WrapSel, XlRibbon
+Other functions that exist (also reserved): ArrowKey, AwakeTimeout, CloseSiblingScripts, ConfigPath, CopyBrowserUrl, CtrlPress,
+  CtrlRelease, CurrentDesktop, DeleteColumn, ExcelClearRow, ExcelDeleteLeft, ExcelDeleteRow, ExcelRowBelow, ExcelSheetJump,
+  ExpandEnv, FormatCopy, FormatModeKey, FormatPaste, GetVoice, GrabText, HCtx, HdRect, InsertLineKey, LoadConfig, LoadMacro,
+  MacroTap, MakeHyperIcon, MCtx, MouseOnTaskbar, NCtx, NoMacroTip, OpenInNotepad, OpenTracker, OutlookToggle, PasteModeClick,
+  PasteOff, PlayMacro, PlayMacroHeld, PlayOnce, PrevCharIsLetter, RecKeyDown, RecKeyUp, RegisterStubs, ReleaseSticky,
+  RemoveWrappersKeys, RestartShell, RunInNotepad, SaveMacro, SetHyperIcon, ShowPasteTip, StripWrappers, StubChord, Tick,
+  ToggleAll, ToggleMacroMode, TogglePasteMode, ToggleRecord, ToggleRepeatMode, TokName, TokToAhk, X1Ctx
+If an addendum needs a name from these lists for its OWN purposes, rename the addendum's version with its Add<Meta|Hyper><Key>_ prefix.
+
+8. TURNING ADDENDA INTO NORMAL HYPERKEY CODE  (instructions for a person or an AI chat)
+---------------------------------------------------------------------------------------
+Normally you never need to: the addendum files and Hyperkey.ahk run together as they are.
+If you WANT everything in one script, paste into the chat: Hyperkey.ahk, this INSTRUCTIONS.txt, every Meta_*.ahk and
+Hyper_*.ahk file, and this request: "Merge each addendum into Hyperkey.ahk as described in section 8."
+Steps for the assistant:
+  a) Open Hyperkey.ahk. Find the two key blocks. The Meta block starts at  "#HotIf MCtx(ThisHotkey)"  and the Hyper block
+     at  "#HotIf HCtx(ThisHotkey)". Inside them hotkeys are written like   *q:: DoSomething()   or   *q:: { ... }.
+  b) For each addendum Meta_X.ahk: take the BODY of Add_Meta_X() and add it to the Meta block as
+         *x:: {
+             <body, indented 4 spaces>
+         }
+     (Hyper_X.ahk goes into the Hyper block the same way). Key names from the file name map back with section 3's word list
+     (Meta_Slash -> */:: ). Keep letters in alphabetical order inside the "LETTERS" part if the block has one.
+     If the key already has a line in that block, REPLACE that line with the addendum's code (an addendum overrides the original),
+     and put a short comment with the replaced function's old description next to it. Mention every replacement in your report.
+  c) If the addendum has extra helper functions or globals (names starting with Add<Meta|Hyper><Key>_), copy them to the
+     functions area of Hyperkey.ahk (or a Lib file) unchanged. Global variables need a line "global Name := value" near the
+     "state" section at the top of Hyperkey.ahk, and functions that change them need "global Name" inside.
+  d) Check every name against section 7. A clash means renaming the addendum's version.
+  e) Make sure Hyperkey_config.txt has an ON line for the key (for example  ◇X   description  - no leading semicolon),
+     because a key only fires when its config line is on.
+  f) Tell the user to delete the merged addendum file(s); _index.ahk regenerates itself at the next start.
+  g) Remove the standalone-test block (the  if (A_LineFile = A_ScriptFullPath)  part) from anything that is merged.
+  h) Return the complete new Hyperkey.ahk and say which addenda were merged and any clashes. Do not invent new features.
+Notes for the assistant: AutoHotkey v2 only (never v1 syntax). Hyperkey includes: Lib\symbol_script.ahk, Hyperkey_lib.ahk,
+window_script.ahk, modes_script.ahk, macro_script.ahk, date_script.ahk, heading_script.ahk, help_script.ahk, system_script.ahk,
+office_script.ahk, gesture_script.ahk, addendum_script.ahk. Config keys are read into the global Map CfgK as "key|mod"
+(mod m = Meta, h = Hyper). MCtx / HCtx are the #HotIf conditions that check it.
+
+9. TROUBLESHOOTING
+------------------
+  - Nothing happens on the key: the key's line is switched off (semicolon) in Hyperkey_config.txt (the key is then off,
+    original and addendum alike), or the key is Meta+End / Caps Lock, or Hyperkey was not reloaded (Hyper+Esc).
+  - The old function still runs: the addendum file is named wrongly (check section 3) or starts with an underscore.
+  - "Addendum file has no matching Add_..._ function" tip at start: the function name does not match the file name.
+  - "Addendum error" tooltip: a mistake inside that addendum's code. Other keys keep working.
+  - A script error on launch that points into an addendum file: fix or temporarily rename the file (for example put an
+    underscore in front of its name) and reload.
